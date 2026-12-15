@@ -230,7 +230,7 @@ def guess_from_path_and_evaluate(images, partition, gt_file):
             sep=";",
             names=["image_number", "die_number"],
             dtype={"image_number": int, "die_number": int},
-            header=None,
+            header=0,
         )
         metrics = evaluate_die_study_from_dataframes(die_study_numbers, gt, verbose=1)
         # display_metrics(metrics, collection_name=Path(gt_file).stem)

@@ -22,7 +22,7 @@ It returns five metrics we found relevant (see [the report](TBD)):
 - Adjusted Mutual Information (**AMI**) is the mutual information of both partitions, adjusted to avoid higher score for uninformative smaller groups
 
 ## Available datasets
-Datasets consist of (i) a set of images (ii) a ground truth file. The image filenames contain a unique integer identifier, which **must** be used in the result file. The ground truth files are text files with two columns, separated by a semi-colon: `image_number;die_number`, that is the inverse order of a result file. The `image_number` identifier is the integer within the image filename. The `die_number` is an interger that **can** be different in the result file and the ground truth: the evaluation does not take into account the particular number used to identify a die. It only assert that images stroke with a given die are actually associated to the same group/die.
+Datasets consist of (i) a set of images (ii) a ground truth file. The image filenames contain a unique integer identifier, which **must** be used in the result file. The ground truth files are CSV files with two columns, separated by a semi-colon, and header `image_number;die_number`. The `image_number` identifier is the integer within the image filename. The `die_number` is an interger that **can** be different in the result file and the ground truth: the evaluation does not take into account the particular number used to identify a die. It only assert that images stroke with a given die are actually associated to the same group/die.
 
 ### Paphos obverse
 It contains 2482 images, that is the full Paphos collection minus two images (167, 321) for which the condition of the coin made it impossible to identify the die with sufficient certainty. The images have a size of $309\times 296\pm 19\times13$ on average
@@ -82,8 +82,9 @@ After the header (first line), the order of the lines has no importance.
 
 The evaluation script only needs the **integer number** within the path of the image. Idealy there is only one integer in each image file path, and the script extract it. It is somehow robust to some more difficult situations (several integers in the path...), but you should avoid to play with its limits.
 
-The ground truth file has a similar format with inverse columns and **integer only** (`image_number;die_number`) e.g:
+The ground truth file has a similar format with two columns containing **integer only** (`image_number;die_number`) e.g:
 ```bash
+image_number;die_number
 1;1
 2;2
 3;3
