@@ -1,3 +1,4 @@
+die_number;image_filename
 0;datasets/gezeir_zeus_obv/NALEX1545D.JPG
 21;datasets/gezeir_zeus_obv/NALEX1546D.JPG
 1;datasets/gezeir_zeus_obv/NALEX1547D.JPG

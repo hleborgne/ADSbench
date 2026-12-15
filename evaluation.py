@@ -54,7 +54,7 @@ def display_metrics(metrics, collection_name="xxx", latex_format=False):
 def evaluate_die_study_from_dataframes(
     die_study,
     gt,
-    fieldname_study_die="die",
+    fieldname_study_die="die_number",
     fieldname_study_img="image_filename",
     fieldname_gt_die="die_number",
     fieldname_gt_img="image_number",
@@ -128,7 +128,7 @@ def evaluate_die_study_from_dataframes(
             f"-- evaluate on {die_study.shape[0]} images ({gt.shape[0]} ground truth)"
         )
         print(
-            f'-- number of dies is {len(die_study["die"].unique())} ({len(gt["die_number"].unique())} ground truth)'
+            f'-- number of dies is {len(die_study[fieldname_study_die].unique())} ({len(gt[fieldname_gt_die].unique())} ground truth)'
         )
 
     return evaluate_clustering(
@@ -223,7 +223,7 @@ def guess_from_path_and_evaluate(images, partition, gt_file):
 
     if len(partition) == len(image_num_id):
         die_study_numbers = pd.DataFrame(
-            {"die": partition, "image_filename": image_num_id}
+            {"die_number": partition, "image_filename": image_num_id}
         )
         gt = pd.read_csv(
             gt_file,

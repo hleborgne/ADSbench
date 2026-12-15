@@ -18,7 +18,7 @@ import pandas as pd
 
 from evaluation import display_metrics, guess_from_path_and_evaluate
 
-HELP = f"""USAGE: python {sys.argv[0]} die_study.txt gt.txt
+HELP = f"""USAGE: python {sys.argv[0]} die_study.txt gt.txt [--latex]
 
 The files must be text files formated as below.
     The *image_filename* of die_study.txt must
@@ -78,13 +78,13 @@ def main(argv):
     die_study = pd.read_csv(
         param.result_file,
         sep=";",
-        names=["die", "image_filename"],
-        dtype={"die": int, "image_filename": str},
-        header=None,
+        names=["die_number", "image_filename"],
+        dtype={"die_number": int, "image_filename": str},
+        header=0,
     )
     metrics = guess_from_path_and_evaluate(
         die_study["image_filename"].to_list(),
-        die_study["die"].to_list(),
+        die_study["die_number"].to_list(),
         param.gt_file,
     )
     if metrics is not None:

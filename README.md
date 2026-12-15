@@ -9,11 +9,11 @@ pip install pandas scikit-learn
 ## Run the benchmark (TL;DR)
 * download the images of one of the [available datasets](#-available-datasets)
 * run your tool on it and write the results in a file according to the [expected format](#-details-on-file-format)
-  - result files is a CSV file without header, semi-colon separated, with two columns corresponding to `die_number;image_number` and each line corresponding to an image of the dataset
+  - result files is a CSV file, semi-colon separated, with two columns corresponding to `die_number;image_filename` and each line corresponding to an image of the dataset
   - more details [here](#-details-on-file-format) and exemaple are provided in `baseline_results/`
-* run the program with the ground truth of the chosen dataset. If the results of the approach on *Paphos obverse* are in the file `my_results.txt`:
+* run the program with the ground truth of the chosen dataset. If the results of the approach on *Paphos obverse* are in the file `my_results.csv`:
 ```bash
-python evaluate.py my_results.txt data/gt/gt_paphos_obv.csv
+python evaluate.py my_results.csv data/gt/gt_paphos_obv.csv
 ```
 
 It returns five metrics we found relevant (see [the report](TBD)):
@@ -51,20 +51,20 @@ We provide the bash script `data/make_paphoshard_rev.sh` to build it from [Papho
 
 ## Details on file format
 
-**TL;DR**: a result file is a CSV file without header, semi-colon separated, with two columns corresponding to `die_number;image_number`; the ground truth has a similar format with `image_number;die_number`; in both case, each line corresponding to an image of the dataset
+**TL;DR**: a result file is a CSV file with two columns (semi-colon separated) corresponding to `die_number;image_filename`, th eimage path containing one integer that identify the image; the ground truth has a similar format with `image_number;die_number`; in both case, each line corresponds to an image of the dataset
 
-The result of an automatic approach should be a raw text file with any filename e.g `my_results.txt`
+The result of an automatic approach should be a CSV file with any filename e.g `my_results.csv`
+- header (first line) `die_number;image_filename`
 - each line correspond to an image (thus the file has as many lines as there are images in the chosen dataset).
-  - for `paphos_obv` there should be 2482 lines in `my_results.txt`
+  - for `paphos_obv` there should be 2482 lines in `my_results.csv`
   - their order has no importance
 - each line has two columns separated by a semi-colon `;`
   - the first is an integer number corresponding to the **die number**
-  - the second is the **image filename** 
+  - the second is the **image filename** which is a string that can include a path.
 
-Actualy `my_results.txt` is a CSV file without header. The order of the lines has no importance.
-
-For example it can be:
+An example of `my_results.csv` is:
 ```
+die_number;image_filename
 0;data/img/paphos_obv/trésor de Paphos 0001.jpg
 1;data/img/paphos_obv/trésor de Paphos 0002.jpg
 2;data/img/paphos_obv/trésor de Paphos 0003.jpg
@@ -78,9 +78,11 @@ For example it can be:
 644;data/img/paphos_obv/trésor de Paphos 2484.jpg
 ```
 
-However, the evaluation script only need the **integer number** within the path of the image. Idealy there is only one integer in each image file path, and the script extract it. It is somehow robust to some more difficult situations (several integers in the path...), but you should avoid to play with its limits.
+After the header (first line), the order of the lines has no importance.
 
-The ground truth file has a similar format with inverse columns and integer only (`image_number;die_number`) e.g:
+The evaluation script only needs the **integer number** within the path of the image. Idealy there is only one integer in each image file path, and the script extract it. It is somehow robust to some more difficult situations (several integers in the path...), but you should avoid to play with its limits.
+
+The ground truth file has a similar format with inverse columns and **integer only** (`image_number;die_number`) e.g:
 ```bash
 1;1
 2;2
@@ -102,6 +104,9 @@ The numbers do not have to be consecutive; there may be "gaps" in the list.
 
 As well the number corresponding to a die is just an identifier, it value has no importance. The only importnat point is that two coins associated to the same die should be associated to the same die (integer) identifier. For example, the result file above lead to the same performance as this one:
 ```bash
+die_number;image_filename
+0;data/img/paphos_obv/trésor de Paphos 0001.jpg
+1;data/img/paphos_obv/trésor de Paphos 0002.jpg
 ...
 642;data/img/paphos_obv/trésor de Paphos 2480.jpg
 642;data/img/paphos_obv/trésor de Paphos 2481.jpg

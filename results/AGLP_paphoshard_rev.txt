@@ -1,3 +1,4 @@
+die_number;image_filename
 0;datasets/paphos_rev_H/trésor de Paphos 0019.jpg
 1;datasets/paphos_rev_H/trésor de Paphos 0021.jpg
 2;datasets/paphos_rev_H/trésor de Paphos 0023.jpg
