@@ -1,5 +1,5 @@
 # Automatic Die Studies Benchmark (ADSbench)
-Data and programs to evaluate automatic die studies. The details on motivation, metric and datasets are given in [this report](TBD)
+Data and programs to evaluate automatic die studies. The details on motivation, metric and datasets are given in [this report](http://arxiv.org/abs/2612.30691)
 
 Python scripts have few dependencies. Set up the environment with:
 ```bash
@@ -16,7 +16,7 @@ pip install pandas scikit-learn
 python evaluate.py my_results.csv data/gt/gt_paphos_obv.csv
 ```
 
-It returns five metrics we found relevant (see [the report](TBD)):
+It returns five metrics we found relevant (see [the report](http://arxiv.org/abs/2612.30691)):
 - Fowlkes-Mallows index (**FMI**) is the geometric mean of *Precision* and *Recall*, these last being also reported.
 - adjusted Rand index (**ARI**) is the average accuracy adjusted to take into account random chance
 - Adjusted Mutual Information (**AMI**) is the mutual information of both partitions, adjusted to avoid higher score for uninformative smaller groups
@@ -40,12 +40,12 @@ It contains 63 images, that is a part of a collection of 106 images. Images have
 - the ground truth file is [data/gt/gt_gezeir_zeus_obv.csv](data/gt/gt_gezeir_zeus_obv.csv)
 
 ### PaphosHard obverse
-An extract of 391 images from `Paphos obverse`, expected to be the hardest to process. The images are thus those from Paphos which you can copy from [this list](data/img/paphoshard_obv_list.txt).
+An extract of 391 images from `Paphos obverse`, expected to be harder to process. The images are thus those from Paphos which you can copy from [this list](data/img/paphoshard_obv_list.txt).
 
 We provide the bash script `data/make_paphoshard_obv.sh` to build it from [Paphos obverse](https://drive.google.com/file/d/1YgJfUi8oWB01_9IyWmOVuuGzCN52cMRR) images (as symbolic links) under linux. It should work on Mac and WSL undes windows. The ground truth file is [data/gt/gt_paphoshard_obv.csv](data/gt/gt_paphoshard_obv.csv)
 
 ### PaphosHard reverse
-An extract of 638 images from `Paphos reverse`, expected to be the hardest to process. The images are thus those from Paphos which you can copy from [this list](data/img/paphoshard_rev_list.txt).
+An extract of 638 images from `Paphos reverse`, expected to be harder to process. The images are thus those from Paphos which you can copy from [this list](data/img/paphoshard_rev_list.txt).
 
 We provide the bash script `data/make_paphoshard_rev.sh` to build it from [Paphos reverse](https://drive.google.com/file/d/1bcAd6TkBquXiUjdDxRR2v5P8X6aGgrm1) images (as symbolic links) under linux. It should work on Mac and WSL undes windows. The ground truth file is [data/gt/gt_paphoshard_rev.csv](data/gt/gt_paphoshard_rev.csv)
 
@@ -137,17 +137,18 @@ python evaluate.py results/AGLP_paphoshard_rev.txt data/gt/gt_paphos_rev.csv
 ## Acknowledgement and Credits
 The work was funded by the [ANR STUDIES](https://anr.fr/Project-ANR-23-CE38-0014) project.
 
-The original manual die study of Paphos has been has been conducted by Julien olivier and Thomas Faucher and was published in:
-> Julien Olivier and Thomas Faucher. Egyptian Hoards I: The Ptolemies, chapter EH 69. Le trésor de Paphos (IGCH 147 ; CH 2.106 ; 4.68), page 258–478. Institut Français d’Archéologie Orientale, Cairo, Egypt, 2017.
+The original manual die study of Paphos has been has been conducted by Julien Olivier and Thomas Faucher and was published in:
+> Julien Olivier and Thomas Faucher. Egyptian Hoards I: The Ptolemies, chapter EH 69. Le trésor de Paphos (IGCH 147 ; CH 2.106 ; 4.68), pages 258–478. Institut Français d’Archéologie Orientale, Cairo, Egypt, 2017.
 
 The original manual die study of Gezeir has been conducted by Thomas Faucher and described in [this article](https://www.persee.fr/doc/numi_0484-8942_2006_num_6_162_2805)
->  Faucher Thomas, Shahin Mona. Le trésor de Gézéïr (lac Mariout, Alexandrie). In: Revue numismatique, 6e série - Tome 162, année 2006 pp. 135-157.
+>  Thomas Faucher, Mona Shahin. Le trésor de Gézéïr (lac Mariout, Alexandrie). In: Revue numismatique, 6e série - Tome 162, année 2006 pp. 135-157.
 
 If you use this benchmark useful for your work, you can cite it as:
 ```
 @misc{adsbench2026,
   title = {Automatic Die Study Benchmark},
   authors = {Le Borgne, H. and Aumaître, H. and Cornet, C. and Olivier, J. and Besançon, R. and Faucher, T.}
-  howpublished = {Arxiv:TBD.TBD} 
+  howpublished = {Arxiv 2612.30691},
+  url  = {http://arxiv.org/abs/2612.30691}
 }
 ```
